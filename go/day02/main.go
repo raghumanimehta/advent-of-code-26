@@ -2,9 +2,9 @@ package main
 
 import (
 	"fmt"
-	"log"
-	"os"
 	"strings"
+
+	"advent-of-code-2026/utils"
 )
 
 var (
@@ -12,22 +12,17 @@ var (
 	numToStrMap = make(map[int]string)
 )
 
-const programPattern = "roygbv"
-
-func readFile() string {
-	data, err := os.ReadFile("../inputs/day02.txt")
-	if err != nil {
-		log.Fatal(err)
-	}
-	return string(data)
-}
+const (
+	programPattern = "roygbv"
+	InputFile      = "../../inputs/day02.txt"
+)
 
 func main() {
-	for i := 0; i < len(programPattern); i++ {
+	for i := range len(programPattern) {
 		strMap[string(programPattern[i])] = i
 		numToStrMap[i] = string(programPattern[i])
 	}
-	program := readFile()
+	program := utils.ReadInput(InputFile)
 	fmt.Printf("%q\n", program)
 	fmt.Println(traverseProgram(program))
 	fmt.Println(nextOptimumString("r"))
