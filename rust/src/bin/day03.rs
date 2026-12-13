@@ -3,7 +3,7 @@ use std::io::{Error, ErrorKind, Result};
 use std::path::Path;
 use std::collections::HashSet;
 
-const INPUT_PATH: &str = "../inputs/day03.txt";
+const INPUT_PATH: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../inputs/day03.txt");
 
 
 fn main() {

@@ -5,7 +5,7 @@ use std::fs;
 use std::io::{Error, ErrorKind, Result};
 use std::path::Path;
 
-const INPUT_PATH: &str = "../inputs/day01.txt";
+const INPUT_PATH: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../inputs/day01.txt");
 
 fn main() {
     let input_list = read_input_file(INPUT_PATH);
